@@ -1,0 +1,16 @@
+cd ~/Desktop/Git_Python_Assignments/Assignment_9_AI_Prompting
+cat initial_code.py
+python3 initial_code.py
+cat broken_code.py
+python3 broken_code.py
+cat debugged_code.py
+python3 debugged_code.py
+python3 statistics.py
+python3 -c 'from statistics import calculate_column_statistics; print("valid:", calculate_column_statistics("data.csv", "attendance_pct"))'
+python3 -c 'from statistics import calculate_column_statistics; calculate_column_statistics("missing.csv", "score")'
+python3 -c 'from statistics import calculate_column_statistics; calculate_column_statistics("data.csv", "bad_col")'
+pylint --version
+pylint statistics.py
+pip3 install -q pylint
+python3 -m pylint --version
+python3 -m pylint statistics.py

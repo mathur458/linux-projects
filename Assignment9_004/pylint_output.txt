@@ -1,0 +1,13 @@
+=== Initial Pylint Run (Homebrew pylint under Python 3.15) ===
+************* Module statistics
+statistics.py:5:0: E0401: Unable to import 'pandas' (import-error)
+
+-------------------------------------------------------------------
+Your code has been rated at 8.98/10 (previous run: 10.00/10, -1.02)
+
+
+=== Improved Pylint Run (python3 -m pylint under Python 3.13 with pandas) ===
+
+-------------------------------------------------------------------
+Your code has been rated at 10.00/10 (previous run: 8.98/10, +1.02)
+
