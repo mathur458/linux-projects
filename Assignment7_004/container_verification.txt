@@ -1,0 +1,249 @@
+=== docker ps ===
+CONTAINER ID   IMAGE                   COMMAND           CREATED         STATUS              PORTS                                         NAMES
+d98093027c7f   flask-docker-demo:1.0   "python app.py"   2 minutes ago   Up About a minute   0.0.0.0:5001->5000/tcp, [::]:5001->5000/tcp   flask-dev
+
+=== docker exec ===
+/app
+total 24
+drwxr-xr-x  7 root root  224 Dec  4 16:06 .
+drwxr-xr-x  1 root root 4096 Dec  4 16:10 ..
+-rw-r--r--  1 root root  166 Dec  4 16:06 Dockerfile
+-rw-r--r--  1 root root 1345 Dec  4 16:11 app.py
+-rw-r--r--  1 root root  338 Dec  4  2026 container_verification.txt
+-rw-r--r--  1 root root    0 Dec  4 16:06 docker_build_output.txt
+-rw-r--r--  1 root root  706 Dec  4 16:12 docker_logs.txt
+-rw-r--r--  1 root root   13 Dec  4 16:06 requirements.txt
+drwxr-xr-x 10 root root  320 Dec  4 16:12 screenshots
+Python 3.13.18
+
+=== docker inspect flask-dev ===
+[
+    {
+        "Id": "d98093027c7f304550fac23d1dce4c4124c0a3b7825b8e48ef628a2e787623d8",
+        "Created": "2026-12-04T16:10:25.253055508Z",
+        "Path": "python",
+        "Args": [
+            "app.py"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 773,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-04T16:10:41.634045669Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:17fbcce474148de120a6944a3dccebad78fcf6cce757659cecb259f3adeb3088",
+        "ResolvConfPath": "/var/lib/docker/containers/d98093027c7f304550fac23d1dce4c4124c0a3b7825b8e48ef628a2e787623d8/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/d98093027c7f304550fac23d1dce4c4124c0a3b7825b8e48ef628a2e787623d8/hostname",
+        "HostsPath": "/var/lib/docker/containers/d98093027c7f304550fac23d1dce4c4124c0a3b7825b8e48ef628a2e787623d8/hosts",
+        "LogPath": "",
+        "Name": "/flask-dev",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/Users/deeyamathur/Desktop/Git_Python_Assignments/Assignment_7_Docker:/app"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "local",
+                "Config": {}
+            },
+            "NetworkMode": "bridge",
+            "PortBindings": {
+                "5000/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "5001"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                44,
+                151
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/Users/deeyamathur/Desktop/Git_Python_Assignments/Assignment_7_Docker",
+                "Destination": "/app",
+                "Mode": "",
+                "RW": true,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "d98093027c7f",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "ExposedPorts": {
+                "5000/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "FLASK_DEBUG=1",
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.13.18",
+                "PYTHON_SHA256=abb0102e6d4ae027509bcb82327d9dd85515b44a3ba8ad538cfc5e9847029f68"
+            ],
+            "Cmd": [
+                "python",
+                "app.py"
+            ],
+            "Image": "flask-docker-demo:1.0",
+            "Volumes": null,
+            "WorkingDir": "/app",
+            "Entrypoint": null,
+            "Labels": {}
+        },
+        "NetworkSettings": {
+            "SandboxID": "09ae72a6a9f0b6d46acf02a9bbe0b31e58818fff88cb827f5f8367267d6d843d",
+            "SandboxKey": "/var/run/docker/netns/09ae72a6a9f0",
+            "Ports": {
+                "5000/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "5001"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "5001"
+                    }
+                ]
+            },
+            "Networks": {
+                "bridge": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "9bb8d50d7f1eb158597d1de0b33ac1ebc356854f2468ead29d35aecbe98d6d75",
+                    "EndpointID": "5d4658d93064d55dc13e6243757db401116ecf5d8c2fdd0126775f7941abfb65",
+                    "Gateway": "172.17.0.1",
+                    "IPAddress": "172.17.0.2",
+                    "MacAddress": "d6:40:b3:24:0d:b8",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": null
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:0353e6110eab6e9fbf786aaf2ace97b7e128a07dfa20cc2f21fbe3e064146b1c",
+            "size": 1810,
+            "platform": {
+                "architecture": "arm64",
+                "os": "linux"
+            }
+        }
+    }
+]

@@ -1,0 +1,17 @@
+ * Serving Flask app 'app'
+ * Debug mode: on
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.17.0.2:5000
+[33mPress CTRL+C to quit[0m
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 170-122-925
+192.168.65.1 - - [04/Dec/2026 16:10:44] "GET / HTTP/1.1" 200 -
+ * Detected change in '/app/app.py', reloading
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 129-618-546
+192.168.65.1 - - [04/Dec/2026 16:11:48] "GET / HTTP/1.1" 200 -
+192.168.65.1 - - [04/Dec/2026 16:11:50] "GET / HTTP/1.1" 200 -

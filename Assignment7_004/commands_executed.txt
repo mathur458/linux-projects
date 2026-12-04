@@ -1,0 +1,20 @@
+cd ~/Desktop/Git_Python_Assignments/Assignment_7_Docker
+docker build --progress=plain -t flask-docker-demo:1.0 . > docker_build_output.txt 2>&1
+docker images flask-docker-demo:1.0
+docker run -d -p 5000:5000 --name flask-app flask-docker-demo:1.0
+docker rm -f flask-app
+docker run -d -p 5001:5000 --name flask-app flask-docker-demo:1.0
+docker ps
+curl -i http://localhost:5001/health
+docker rm -f flask-app
+docker run -d -p 5001:5000 -e FLASK_DEBUG=1 -v "$(pwd)":/app --name flask-dev flask-docker-demo:1.0
+docker ps
+curl -s http://localhost:5001 | grep "<h1>"
+# Edited app.py to demonstrate live reload via bind mount
+curl -s http://localhost:5001 | grep -E "<h1>|<p>Status"
+docker logs --tail 10 flask-dev
+docker logs flask-dev > docker_logs.txt 2>&1
+docker exec -it flask-dev sh
+# Inside container: pwd && ls -la && python --version && env | grep FLASK && exit
+docker inspect flask-dev > container_verification.txt
+docker rm -f flask-dev

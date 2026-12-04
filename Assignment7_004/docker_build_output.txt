@@ -1,0 +1,45 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 205B done
+#1 DONE 0.0s
+
+#2 [auth] library/python:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim
+#3 DONE 2.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.42kB done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#6 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.0s done
+#6 DONE 0.0s
+
+#7 [2/5] WORKDIR /app
+#7 CACHED
+
+#8 [3/5] COPY requirements.txt .
+#8 CACHED
+
+#9 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [5/5] COPY app.py .
+#10 DONE 0.0s
+
+#11 exporting to image
+#11 exporting layers 0.0s done
+#11 exporting manifest sha256:260def5b5b4179c0960966f410707318edf6a724715373b71167d4fe563ef671 done
+#11 exporting config sha256:fc2649cfd43bc00f172739914a2e56aaddbcc30ecb67a701e660df5d918f49ba done
+#11 exporting attestation manifest sha256:a46b9c07ca8a7db3e9d07007d3db45159253f9c14b04dfa13ccabec9cdd51b29 done
+#11 exporting manifest list sha256:e73823773397635a8b9e67c08a7486390178d0c0002c3863e034e816c125c188 done
+#11 naming to docker.io/library/flask-docker-demo:1.0 done
+#11 unpacking to docker.io/library/flask-docker-demo:1.0 done
+#11 DONE 0.0s
