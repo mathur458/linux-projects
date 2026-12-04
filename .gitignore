@@ -1,0 +1,14 @@
+# OS & editor metadata
+.DS_Store
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets / local env files
+.env
+.env.*
+!.env.example
