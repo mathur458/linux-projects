@@ -1,0 +1,26 @@
+cd ~/Desktop/Git_Python_Assignments/Assignment_6_Environment
+python3 -m venv .venv
+source .venv/bin/activate
+which python && which pip
+python --version && pip --version
+pip install pandas numpy matplotlib
+pip freeze > requirements.txt
+cat requirements.txt
+grep -E "^(pandas|numpy|matplotlib)==" requirements.txt
+python analysis.py
+deactivate
+poetry --version
+poetry init -n --name "data-analysis-env" --description "Reproducible Python data analysis environment" --author "Deeya Mathur <mathurdeeya458@gmail.com>" --python ">=3.13,<3.15" --license "MIT"
+poetry env use $(which python3)
+cat pyproject.toml
+poetry add pandas numpy matplotlib
+poetry add --group dev pytest black
+poetry lock
+poetry check
+poetry show --top-level
+ls -lh pyproject.toml poetry.lock
+poetry add python-dotenv
+poetry run python config.py
+poetry run python analysis.py
+poetry run python -m pytest -v
+poetry run black --check analysis.py config.py tests/
