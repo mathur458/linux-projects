@@ -1,0 +1,20 @@
+cd ~/Desktop/Git_Python_Assignments/Assignment_8_Reproducibility
+poetry --version
+poetry init -n --name "reproducible-data-pipeline" --description "Reproducible multi-container data processor with PostgreSQL and Redis" --author "Deeya Mathur <mathurdeeya458@gmail.com>" --python ">=3.13,<3.14" --license "MIT"
+poetry add --lock "psycopg[binary]" redis
+poetry check
+cat pyproject.toml
+docker compose build --progress=plain
+docker compose up -d
+docker compose ps
+docker ps
+docker compose logs app
+curl -s http://localhost:8080
+docker compose exec db psql -U app_user -d analytics_db -c "SELECT id, batch_label, metric_value FROM sensor_readings ORDER BY id;"
+docker compose exec redis redis-cli PING
+docker compose exec redis redis-cli MGET latest_batch_average overall_db_average total_db_records
+docker compose down
+docker compose up -d --build
+docker compose ps
+docker compose logs --tail 18 app
+docker compose down

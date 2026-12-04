@@ -1,0 +1,55 @@
+=== docker compose ps ===
+NAME                                   IMAGE                              COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+assignment_8_reproducibility-app-1     assignment_8_reproducibility-app   "python -u app.py"       app       58 seconds ago   Up 51 seconds             0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+assignment_8_reproducibility-db-1      postgres:16.6-alpine               "docker-entrypoint.s…"   db        58 seconds ago   Up 57 seconds (healthy)   0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp
+assignment_8_reproducibility-redis-1   redis:7.4.2-alpine                 "docker-entrypoint.s…"   redis     58 seconds ago   Up 57 seconds (healthy)   0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp
+
+=== docker compose logs app ===
+app-1  | === Step 1: Connecting to PostgreSQL ===
+app-1  | PostgreSQL connected: PostgreSQL 16.6 on aarch64-unknown-linux-musl
+app-1  | Inserted 3 new records into sensor_readings.
+app-1  | Total persisted PostgreSQL records: 6
+app-1  | Batch average: 28.00 | Overall DB average: 28.00
+app-1  | Recent PostgreSQL rows:
+app-1  |   - id=6, label=batch_sensor_c, value=31.5
+app-1  |   - id=5, label=batch_sensor_b, value=28.0
+app-1  |   - id=4, label=batch_sensor_a, value=24.5
+app-1  |   - id=3, label=batch_sensor_c, value=31.5
+app-1  |   - id=2, label=batch_sensor_b, value=28.0
+app-1  |   - id=1, label=batch_sensor_a, value=24.5
+app-1  | 
+app-1  | === Step 2: Connecting to Redis ===
+app-1  | Redis PING response: True
+app-1  | Retrieved from Redis cache: {'latest_batch_average': '28.00', 'overall_db_average': '28.00', 'total_db_records': '6'}
+app-1  | 
+app-1  | App service ready and listening on port 8080.
+
+=== HTTP /status ===
+{
+  "status": "ok",
+  "batch_average": 28.0,
+  "overall_db_average": 28.0,
+  "total_db_records": 6,
+  "redis_cached": {
+    "latest_batch_average": "28.00",
+    "overall_db_average": "28.00",
+    "total_db_records": "6"
+  }
+}
+=== PostgreSQL query ===
+ id |  batch_label   | metric_value 
+----+----------------+--------------
+  1 | batch_sensor_a |         24.5
+  2 | batch_sensor_b |           28
+  3 | batch_sensor_c |         31.5
+  4 | batch_sensor_a |         24.5
+  5 | batch_sensor_b |           28
+  6 | batch_sensor_c |         31.5
+(6 rows)
+
+
+=== Redis PING & MGET ===
+PONG
+28.00
+28.00
+6
