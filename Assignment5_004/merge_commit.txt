@@ -1,0 +1,26 @@
+PR URL: https://github.com/mathur458/linux-work/pull/1
+PR State: MERGED
+Merged At: 2026-12-04T17:47:24Z
+Merge Commit SHA: 17a8e80bfb94ee0e99650ea604085b0500bd7535
+
+commit 17a8e80bfb94ee0e99650ea604085b0500bd7535 (HEAD -> main, origin/main, origin/HEAD)
+Merge: 896c612 222e90f
+Author: Deeya Mathur <156570499+mathur458@users.noreply.github.com>
+Date:   Fri Dec 4 23:17:23 2026 +0530
+
+    Merge pull request #1 from mathur458/feature/calc
+    
+    Merge pull request #1 from mathur458/feature/calc into main after review and test verification.
+
+ calculator.py      | 36 ++++++++++++++++++++++++++++++++++++
+ test_calculator.py | 44 ++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 80 insertions(+)
+
+Git Log Graph:
+*   17a8e80 (HEAD -> main, origin/main, origin/HEAD) Merge pull request #1 from mathur458/feature/calc
+|\  
+| * 222e90f (origin/feature/calc, feature/calc) test: add calculator function tests
+| * 92d9b60 feat: add subtraction function
+| * aa1dcc7 feat: add addition function with input validation
+|/  
+* 896c612 chore: initialize baseline repository on main

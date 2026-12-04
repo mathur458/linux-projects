@@ -1,0 +1,28 @@
+gh auth status
+gh repo list --limit 20 --json nameWithOwner,url,isFork,parent
+cd ~/Desktop/Linux-Assignments-004/Assignment_5_Collaboration
+git clone https://github.com/mathur458/linux-work.git
+cd linux-work
+git remote add upstream https://github.com/mathur458/linux-work.git
+git remote -v
+git checkout -b feature/calc
+git branch -a
+git add calculator.py && git commit -m "feat: add addition function with input validation"
+git add calculator.py && git commit -m "feat: add subtraction function"
+git add test_calculator.py && git commit -m "test: add calculator function tests"
+python3 calculator.py
+python3 -m unittest -v test_calculator.py
+git log --oneline
+git push -u origin feature/calc
+gh pr create --repo mathur458/linux-work --base main --head feature/calc --title "feat(calculator): add addition and subtraction with validation and tests" --body-file ../pr_description.md
+gh pr view 1 -R mathur458/linux-work
+gh pr list -R mathur458/linux-work
+gh pr review 1 -R mathur458/linux-work --comment --body "..."
+gh pr merge 1 -R mathur458/linux-work --merge --body "Merge pull request #1 from mathur458/feature/calc into main after review and test verification."
+gh pr view 1 -R mathur458/linux-work --json state,mergedAt,mergeCommit,reviews,url
+git checkout main
+git pull origin main
+git log --oneline --graph --all
+git show --stat 17a8e80bfb94ee0e99650ea604085b0500bd7535
+python3 calculator.py
+python3 -m unittest -v test_calculator.py
