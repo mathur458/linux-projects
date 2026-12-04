@@ -1,0 +1,33 @@
+cd ~/Desktop/Git_Python_Assignments/Assignment_4_Git
+git init -b main
+printf "# Assignment 4: Practical (Git)\n\nDemonstrates Git initialization, branching, 3-way merge, and annotated tagging.\n" > README.md
+git add README.md && git commit -m "chore: initialize Git repository with project README"
+printf "\n## Objectives & Tools\n- Git 2.54.0 & Python 3.13.14\n- Feature branching and 3-way merge workflow\n" >> README.md
+git commit -am "docs: add assignment objectives and tools to README"
+printf "\n## Status\nBaseline initialized on main branch.\n" >> README.md
+git commit -am "docs: document baseline status in README"
+git log --oneline
+git checkout -b feature/login
+git branch -a
+git status
+python3 login.py
+sed -i "" "s|Baseline initialized on main branch.|Login module implemented in login.py on feature/login.|" README.md
+git add login.py README.md
+git commit -m "feat(auth): implement login module and update status"
+git show --stat HEAD
+git checkout main
+sed -i "" "s|Baseline initialized on main branch.|Main branch documentation updated for v1.0-beta.|" README.md
+git commit -am "docs: update release status on main branch"
+git merge --no-ff feature/login
+cat README.md
+# Resolved conflict in README.md and added assignment documentation
+git add README.md
+git commit -m "merge: integrate feature/login into main with conflict resolution"
+git show --stat --format=fuller HEAD
+git tag -a v1.0-beta -m "Release v1.0-beta: 3-way merge of feature/login into main"
+git tag -l -n9
+git show v1.0-beta --stat
+git log --oneline --graph --all --decorate
+git log --oneline --graph --all > git_log.txt
+git show --stat --format=fuller HEAD > merge_verification.txt
+{ git tag -l; echo "---"; git show v1.0-beta --stat; } > tag_verification.txt

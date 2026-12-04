@@ -1,0 +1,18 @@
+v1.0-beta
+---
+tag v1.0-beta
+Tagger: Deeya Mathur <mathurdeeya458@gmail.com>
+Date:   Fri Dec 4 18:24:07 2026 +0530
+
+Release v1.0-beta: 3-way merge of feature/login into main
+
+commit 6d5e1a76759c19777a49f207db27a5735e87465f
+Merge: c7777ea 38e6314
+Author: Deeya Mathur <mathurdeeya458@gmail.com>
+Date:   Fri Dec 4 18:23:56 2026 +0530
+
+    merge: integrate feature/login into main with conflict resolution
+
+ README.md | 34 ++++++++++++++++++++++++++++++----
+ login.py  | 44 ++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 74 insertions(+), 4 deletions(-)
